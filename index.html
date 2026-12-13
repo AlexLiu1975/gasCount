@@ -84,9 +84,7 @@
         .view-switcher strong { margin-right: 8px; color: #29465d; font-size: 13px; }
         .view-switcher button { border: 1px solid #cbd8e1; border-radius: 6px; background: #f7fafc; color: #37566b; padding: 8px 14px; font-size: 13px; cursor: pointer; }
         .view-switcher button.active { border-color: #178da1; background: #167f93; color: white; }
-        #animatedView { display: none; margin: 0 -20px; }
-        #animatedFrame { width: 100%; min-height: 100vh; border: 0; display: block; background: #091d2c; }
-        @media (max-width: 600px) { .view-switcher { margin: -20px -20px 16px; padding: 10px 12px; } .view-switcher strong { font-size: 12px; margin-right: 2px; } .view-switcher button { padding: 7px 9px; font-size: 12px; } #animatedView { margin: 0 -12px; } }
+        @media (max-width: 600px) { .view-switcher { margin: -20px -20px 16px; padding: 10px 12px; } .view-switcher strong { font-size: 12px; margin-right: 2px; } .view-switcher button { padding: 7px 9px; font-size: 12px; } }
     </style>
 </head>
 <body>
@@ -146,9 +144,6 @@
         </div>
     </div>
     </div><!-- /classicView -->
-    <section id="animatedView" aria-label="動畫油耗儀表">
-        <iframe id="animatedFrame" title="歷年油耗動畫儀表" src="index2.html" loading="lazy"></iframe>
-    </section>
     
     <script>
         // 您的 JSON 格式數據
@@ -482,32 +477,10 @@
     <script>
       (() => {
         const classic = document.getElementById('classicView');
-        const animated = document.getElementById('animatedView');
-        const frame = document.getElementById('animatedFrame');
         const classicButton = document.getElementById('classicButton');
         const animatedButton = document.getElementById('animatedButton');
-        function setView(mode) {
-          const showAnimated = mode === 'animated';
-          classic.style.display = showAnimated ? 'none' : 'block';
-          animated.style.display = showAnimated ? 'block' : 'none';
-          classicButton.classList.toggle('active', !showAnimated);
-          animatedButton.classList.toggle('active', showAnimated);
-          classicButton.setAttribute('aria-pressed', String(!showAnimated));
-          animatedButton.setAttribute('aria-pressed', String(showAnimated));
-          if (showAnimated) {
-            const fit = () => {
-              try {
-                const doc = frame.contentDocument;
-                if (doc && doc.documentElement) frame.style.height = Math.max(doc.documentElement.scrollHeight, window.innerHeight) + 'px';
-              } catch (_) { frame.style.height = '2400px'; }
-            };
-            if (frame.contentDocument && frame.contentDocument.readyState === 'complete') fit();
-            else frame.addEventListener('load', fit, { once: true });
-          }
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-        classicButton.addEventListener('click', () => setView('classic'));
-        animatedButton.addEventListener('click', () => setView('animated'));
+        classicButton.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+        animatedButton.addEventListener('click', () => { window.location.href = './index2.html'; });
       })();
     </script>
   </body>
